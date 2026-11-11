@@ -1,12 +1,12 @@
-# Pre-entrega 5: Instanciando Objetos
+# Pre-Entrega 6: Interactuando con Funciones de Orden Superior
 
 ## Descripción del proyecto
 
 Este proyecto consiste en un simulador de inventario y ventas desarrollado con JavaScript como parte de las actividades del curso de Coderhouse.
 
-El objetivo es administrar productos mediante un menú interactivo, aplicando los conceptos de programación orientada a objetos, arrays, funciones, condicionales, ciclos y validación de datos.
+El objetivo es administrar productos mediante un menú interactivo, aplicando conceptos de programación orientada a objetos, arrays, funciones, condicionales, ciclos, validación de datos y funciones de orden superior.
 
-En esta entrega se incorpora la clase `Producto`, que permite crear instancias con sus propios datos y gestionar el stock mediante un método.
+En esta entrega se trabaja con la clase `Producto`, que permite crear instancias con sus propios datos y gestionar el stock mediante un método. Además, se incorporan los métodos `find()`, `filter()` y `map()` para buscar, filtrar y transformar información del inventario.
 
 ## Objetivos
 
@@ -14,7 +14,9 @@ En esta entrega se incorpora la clase `Producto`, que permite crear instancias c
 - Definir un constructor con propiedades y utilizar `this`.
 - Instanciar objetos mediante `new`.
 - Implementar un método que modifique el estado de un objeto.
-- Integrar los objetos con las operaciones del simulador.
+- Trabajar con arrays de objetos.
+- Aplicar funciones de orden superior: `find()`, `filter()` y `map()`.
+- Integrar las funciones de orden superior con un menú interactivo.
 - Validar los datos ingresados por el usuario.
 
 ## Tecnologías utilizadas
@@ -29,11 +31,10 @@ En esta entrega se incorpora la clase `Producto`, que permite crear instancias c
 ```text
 proyecto/
 ├── index.html
-├── main.js
+├── js/
+│   └── main.js
 └── README.md
 ```
-
-> Nota: la ubicación de `main.js` en este esquema es ilustrativa. Conserva la ruta real de tu archivo dentro del proyecto.
 
 ## Clase Producto
 
@@ -76,10 +77,27 @@ El menú permite realizar las siguientes operaciones:
 3. **Agregar producto al principio:** incorpora un nuevo producto al inicio del array.
 4. **Eliminar último producto:** utiliza `pop()`.
 5. **Eliminar primer producto:** utiliza `shift()`.
-6. **Buscar producto:** utiliza `find()` e `indexOf()` para localizar y consultar un producto.
-7. **Reemplazar producto:** utiliza `findIndex()` y `splice()` para sustituir un producto conservando su identificador.
+6. **Buscar producto:** permite localizar un producto por su nombre.
+7. **Reemplazar producto:** sustituye un producto existente conservando su identificador.
 8. **Vender producto:** valida la cantidad, descuenta el stock y calcula el total de la compra.
-9. **Salir:** muestra el mensaje de despedida.
+9. **Buscar producto por ID:** utiliza `find()` para localizar un producto.
+10. **Filtrar productos por categoría:** utiliza `filter()` para obtener los productos de una categoría determinada.
+11. **Mostrar precios con descuento:** utiliza `map()` para generar una nueva lista con los precios originales y los precios con descuento.
+12. **Salir:** muestra el mensaje de despedida.
+
+## Funciones de orden superior utilizadas
+
+### `find()`
+
+Permite buscar un producto por su identificador y devuelve el primer objeto que cumple la condición establecida.
+
+### `filter()`
+
+Permite filtrar los productos según su categoría y devuelve un nuevo array con los elementos que cumplen la condición.
+
+### `map()`
+
+Permite transformar los datos del inventario y generar una nueva lista que contiene el nombre del producto, su precio original y su precio con descuento, sin modificar el array original.
 
 ## Cálculo del total de la compra
 
@@ -101,6 +119,7 @@ El simulador incluye validaciones para:
 - Evitar ventas con cantidades no enteras, negativas, iguales a cero o superiores al stock disponible.
 - Informar cuando un producto no existe o cuando los datos ingresados no son válidos.
 - Evitar eliminaciones cuando el inventario está vacío.
+- Validar el porcentaje de descuento ingresado.
 
 ## Ejecución del proyecto
 
@@ -120,4 +139,4 @@ Tecnólogo en Sistemas en formación como desarrollador Full Stack.
 
 ## Propósito académico
 
-Proyecto desarrollado con fines educativos para practicar la creación de clases e instancias, la manipulación de arrays, el uso de métodos, la validación de datos y la integración de la programación orientada a objetos en un simulador funcional.
+Proyecto desarrollado con fines educativos para practicar la creación de clases e instancias, la manipulación de arrays de objetos, el uso de métodos y funciones de orden superior, la validación de datos y la integración de la programación orientada a objetos en un simulador funcional.

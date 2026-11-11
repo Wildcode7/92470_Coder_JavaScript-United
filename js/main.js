@@ -9,21 +9,21 @@ class Producto {
     }
 
     vender(cantidad) {
-    if (cantidad <= 0) {
-        return false;
-    }
+        if (cantidad <= 0) {
+            return false;
+        }
 
-    if (cantidad % 1 !== 0) {
-        return false;
-    }
+        if (cantidad % 1 !== 0) {
+            return false;
+        }
 
-    if (cantidad > this.stock) {
-        return false;
-    }
+        if (cantidad > this.stock) {
+            return false;
+        }
 
-    this.stock -= cantidad;
-    return true;
-}
+        this.stock -= cantidad;
+        return true;
+    }
 }
 
 // Inventario inicial.
@@ -48,10 +48,10 @@ function obtenerNuevoId() {
     let idMayor = 0;
 
     for (const producto of productos) {
-    if (producto.id > idMayor) {
-        idMayor = producto.id;
+        if (producto.id > idMayor) {
+            idMayor = producto.id;
+        }
     }
-}
 
     return idMayor + 1;
 }
@@ -85,26 +85,26 @@ function agregarProductoFinal() {
     const precio = Number(entradaPrecio);
     const stock = Number(entradaStock);
 
-// Validar precio
+    // Validar precio
     if (isNaN(precio)) return false;
     if (precio <= 0) return false;
 
-// Validar stock
+    // Validar stock
     if (isNaN(stock)) return false;
     if (stock % 1 !== 0) return false;
     if (stock < 0) return false;
-    
-        const nuevoProducto = new Producto(
-            obtenerNuevoId(),
-            nombre.trim(),
-            precio,
-            categoria.trim(),
-            stock
-        );
 
-        productos.push(nuevoProducto);
-        console.log("Producto agregado:", nuevoProducto);
-    
+    const nuevoProducto = new Producto(
+        obtenerNuevoId(),
+        nombre.trim(),
+        precio,
+        categoria.trim(),
+        stock
+    );
+
+    productos.push(nuevoProducto);
+    console.log("Producto agregado:", nuevoProducto);
+
 }
 
 // Agrega un producto al principio del inventario.
@@ -137,25 +137,25 @@ function agregarProductoInicio() {
     const stock = Number(entradaStock);
 
     // Validar precio
-if (isNaN(precio)) return false;
-if (precio <= 0) return false;
+    if (isNaN(precio)) return false;
+    if (precio <= 0) return false;
 
-// Validar stock
-if (isNaN(stock)) return false;
-if (stock % 1 !== 0) return false;
-if (stock < 0) return false;
-    
-        const nuevoProducto = new Producto(
-            obtenerNuevoId(),
-            nombre.trim(),
-            precio,
-            categoria.trim(),
-            stock
-        );
+    // Validar stock
+    if (isNaN(stock)) return false;
+    if (stock % 1 !== 0) return false;
+    if (stock < 0) return false;
 
-        productos.unshift(nuevoProducto);
-        console.log("Producto agregado al principio:", nuevoProducto);
-    
+    const nuevoProducto = new Producto(
+        obtenerNuevoId(),
+        nombre.trim(),
+        precio,
+        categoria.trim(),
+        stock
+    );
+
+    productos.unshift(nuevoProducto);
+    console.log("Producto agregado al principio:", nuevoProducto);
+
 }
 
 // Elimina el último producto.
@@ -287,19 +287,19 @@ function reemplazarProducto() {
     }
 
     let posicion = -1;
-let indice = 0;
+    let indice = 0;
 
-for (const producto of productos) {
-    if (
-        producto.nombre.toLowerCase() ===
-        productoAnterior.trim().toLowerCase()
-    ) {
-        posicion = indice;
-        break;
+    for (const producto of productos) {
+        if (
+            producto.nombre.toLowerCase() ===
+            productoAnterior.trim().toLowerCase()
+        ) {
+            posicion = indice;
+            break;
+        }
+
+        indice++;
     }
-
-    indice++;
-}
 
     if (posicion === -1) {
         console.log("El producto no existe en la lista.");
@@ -336,28 +336,28 @@ for (const producto of productos) {
     const stock = Number(entradaStock);
 
     // Validar precio
-if (isNaN(precio)) return false;
-if (precio <= 0) return false;
+    if (isNaN(precio)) return false;
+    if (precio <= 0) return false;
 
-// Validar stock
-if (isNaN(stock)) return false;
-if (stock % 1 !== 0) return false;
-if (stock < 0) return false;
-    
-        const productoNuevo = new Producto(
-            productos[posicion].id,
-            nombre.trim(),
-            precio,
-            categoria.trim(),
-            stock
-        );
+    // Validar stock
+    if (isNaN(stock)) return false;
+    if (stock % 1 !== 0) return false;
+    if (stock < 0) return false;
 
-        productos.splice(posicion, 1, productoNuevo);
+    const productoNuevo = new Producto(
+        productos[posicion].id,
+        nombre.trim(),
+        precio,
+        categoria.trim(),
+        stock
+    );
 
-        console.log(
-            "Producto reemplazado correctamente:",
-            productoNuevo
-        );
+    productos.splice(posicion, 1, productoNuevo);
+
+    console.log(
+        "Producto reemplazado correctamente:",
+        productoNuevo
+    );
 }
 
 // Procesa la venta de un producto.
@@ -375,14 +375,14 @@ function venderProducto() {
     let productoEncontrado = null;
 
     for (const producto of productos) {
-    if (
-        producto.nombre.toLowerCase() ===
-        nombreBuscado.trim().toLowerCase()
-    ) {
-        productoEncontrado = producto;
-        break;
+        if (
+            producto.nombre.toLowerCase() ===
+            nombreBuscado.trim().toLowerCase()
+        ) {
+            productoEncontrado = producto;
+            break;
+        }
     }
-}
 
     if (!productoEncontrado) {
         console.log("El producto no existe en la lista.");
@@ -428,21 +428,21 @@ let opcion = "";
 
 while (opcion !== "12") {
     opcion = prompt(
-            "SIMULADOR DE PRODUCTOS\n" +
-            "1. Listar productos\n" +
-            "2. Agregar producto al final\n" +
-            "3. Agregar producto al principio\n" +
-            "4. Eliminar último producto\n" +
-            "5. Eliminar primer producto\n" +
-            "6. Buscar producto\n" +
-            "7. Reemplazar producto\n" +
-            "8. Vender producto\n" +
-            "9. Buscar producto por ID\n" +
-            "10. Filtrar productos por categoría\n" +
-            "11. Mostrar precios con descuento\n" +
-            "12. Salir\n\n" +            
-            "Elige una opción:"
-        );
+        "SIMULADOR DE PRODUCTOS\n" +
+        "1. Listar productos\n" +
+        "2. Agregar producto al final\n" +
+        "3. Agregar producto al principio\n" +
+        "4. Eliminar último producto\n" +
+        "5. Eliminar primer producto\n" +
+        "6. Buscar producto\n" +
+        "7. Reemplazar producto\n" +
+        "8. Vender producto\n" +
+        "9. Buscar producto por ID\n" +
+        "10. Filtrar productos por categoría\n" +
+        "11. Mostrar precios con descuento\n" +
+        "12. Salir\n\n" +
+        "Elige una opción:"
+    );
 
     if (opcion === null) break;
 
@@ -499,4 +499,3 @@ while (opcion !== "12") {
             console.log("Opción no válida. Intenta nuevamente.");
     }
 }
-
