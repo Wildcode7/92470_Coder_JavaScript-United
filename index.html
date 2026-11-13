@@ -1,13 +1,46 @@
-<!DOCTYPE html>
+<!DOCTYPE html> módulo 7
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pre-Entrega 6 - Simulador de productos</title>
+    <title>Pre-Entrega 7 - Simulador de productos</title>
+
     <script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
     <h1>Simulador de productos</h1>
-    <p>Abre la consola del navegador para interactuar con el simulador.</p>
+
+    <form id="formulario-producto">
+
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre del producto"
+            required
+        >
+
+        <input
+            type="number"
+            id="precio"
+            placeholder="Precio"
+            required
+        >
+
+        <button type="submit">Agregar producto</button>
+
+    </form>
+
+    <div id="mensaje"></div>
+
+    <input
+        type="text"
+        id="buscar"
+        placeholder="Buscar producto..."
+    >
+
+    <div id="contenedor-productos"></div>
+
 </body>
 </html>

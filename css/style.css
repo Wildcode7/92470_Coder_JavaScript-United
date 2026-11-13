@@ -1,0 +1,186 @@
+/* ==============================
+   ESTILOS GENERALES
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #031669;
+    color: #263238;
+}
+
+/* ==============================
+   ENCABEZADO
+================================= */
+
+h1 {
+    text-align: center;
+    color: #6c6e70;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   FORMULARIO
+================================= */
+
+#formulario-producto {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    padding: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(13, 71, 161, 0.10);
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+}
+
+/* ==============================
+   BOTONES
+================================= */
+
+button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1565c0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #0d47a1;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   MENSAJES
+================================= */
+
+#mensaje {
+    max-width: 750px;
+    min-height: 20px;
+    margin: 15px auto;
+    padding: 12px;
+    color: #0d47a1;
+    background: #dbeafe;
+    border-left: 4px solid #1565c0;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* ==============================
+   BUSCADOR
+================================= */
+
+#buscar {
+    display: block;
+    max-width: 750px;
+    width: 100%;
+    margin: 25px auto;
+    background: #ffffff;
+}
+
+/* ==============================
+   TARJETAS DE PRODUCTOS
+================================= */
+
+#contenedor-productos {
+    max-width: 1000px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 12px;
+    border-top: 5px solid #ff9800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(13, 71, 161, 0.15);
+}
+
+.producto h3 {
+    margin-top: 0;
+    color: #0d47a1;
+    font-size: 1.25rem;
+}
+
+.producto p {
+    color: #546e7a;
+    line-height: 1.5;
+}
+
+/* ==============================
+   BOTÓN ELIMINAR
+================================= */
+
+.btn-eliminar {
+    width: 100%;
+    margin-top: 10px;
+    background: #e53935;
+}
+
+.btn-eliminar:hover {
+    background: #b71c1c;
+}
+
+/* ==============================
+   DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    #formulario-producto {
+        flex-direction: column;
+    }
+
+    #formulario-producto input,
+    #formulario-producto button {
+        width: 100%;
+    }
+    
+}
