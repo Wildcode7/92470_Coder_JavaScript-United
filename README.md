@@ -13,11 +13,12 @@ Migrar el simulador de productos desarrollado en entregas anteriores a una inter
 ## Funcionalidades
 
 - **Visualizar productos:** muestra dinámicamente los productos del inventario mediante tarjetas.
-- **Agregar productos:** permite ingresar el nombre y el precio mediante un formulario.
-- **Buscar productos:** filtra los productos mientras el usuario escribe.
+- **Agregar productos:** permite ingresar el nombre, el precio y la cantidad inicial mediante un formulario.
+- **Buscar productos:** filtra los productos mientras el usuario escribe, permitiendo búsquedas parciales.
 - **Eliminar productos:** permite eliminar individualmente los productos del inventario.
-- **Validar datos:** verifica que el nombre y el precio ingresados sean válidos.
-- **Mensajes de confirmación:** muestra información visual sobre las acciones realizadas.
+- **Validar datos:** verifica que el nombre no esté vacío, que el precio sea válido y que la cantidad sea un número entero mayor que cero.
+- **Evitar productos duplicados:** comprueba si el nombre del producto ya existe en el inventario antes de agregarlo.
+- **Mensajes de confirmación:** muestra información visual sobre las acciones realizadas y los errores de validación.
 
 ## Tecnologías utilizadas
 
@@ -28,7 +29,7 @@ Migrar el simulador de productos desarrollado en entregas anteriores a una inter
 ## Estructura del proyecto
 
 ```text
-Pre-Entrega-7/
+92470_Coder_JavaScript-United/
 │
 ├── index.html
 │
@@ -44,21 +45,25 @@ Pre-Entrega-7/
 - Clases y objetos.
 - Arrays y manipulación de colecciones.
 - Funciones.
+- Ciclos `for...of`.
 - `querySelector()`.
 - `addEventListener()`.
 - Eventos `submit`, `click` e `input`.
 - `preventDefault()`.
 - `innerHTML` y template literals.
-- `forEach()`, `filter()` y `findIndex()`.
+- `forEach()`, `filter()` y `find()`.
+- `indexOf()`.
 - `push()` y `splice()`.
-- Manipulación de propiedades y atributos del DOM.
+- `Number()` e `isNaN()`.
+- `trim()`, `toLowerCase()` e `includes()`.
+- Manipulación de propiedades del DOM.
 
 ## Cómo ejecutar el proyecto
 
 1. Clonar o descargar este repositorio.
 2. Abrir la carpeta del proyecto en Visual Studio Code.
 3. Abrir el archivo `index.html` en un navegador web.
-4. Utilizar el formulario para agregar productos.
+4. Utilizar el formulario para agregar productos indicando nombre, precio y cantidad.
 5. Utilizar el buscador para filtrar el inventario.
 6. Utilizar el botón Eliminar para quitar productos.
 

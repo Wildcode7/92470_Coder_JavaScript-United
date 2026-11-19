@@ -1,5 +1,6 @@
 <!DOCTYPE html> módulo 7
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,25 +9,18 @@
     <script src="js/main.js" defer></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <h1>Simulador de productos</h1>
 
     <form id="formulario-producto">
 
-        <input
-            type="text"
-            id="nombre"
-            placeholder="Nombre del producto"
-            required
-        >
+        <input type="text" id="nombre" placeholder="Nombre del producto" required>
 
-        <input
-            type="number"
-            id="precio"
-            placeholder="Precio"
-            required
-        >
+        <input type="number" id="precio" placeholder="Precio" required>
+
+        <input type="number" id="cantidad" placeholder="Cantidad disponible" min="1" required>
 
         <button type="submit">Agregar producto</button>
 
@@ -34,13 +28,11 @@
 
     <div id="mensaje"></div>
 
-    <input
-        type="text"
-        id="buscar"
-        placeholder="Buscar producto..."
-    >
+    <input type="text" id="buscar" placeholder="Buscar producto...">
 
     <div id="contenedor-productos"></div>
 
 </body>
+
 </html>
+

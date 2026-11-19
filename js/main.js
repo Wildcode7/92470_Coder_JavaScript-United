@@ -51,35 +51,37 @@ function obtenerNuevoId() {
 const formulario = document.querySelector("#formulario-producto");
 const inputNombre = document.querySelector("#nombre");
 const inputPrecio = document.querySelector("#precio");
+const inputCantidad = document.querySelector("#cantidad");
 const mensaje = document.querySelector("#mensaje");
 const contenedorProductos = document.querySelector("#contenedor-productos");
-const inputBuscar = document.querySelector("#buscar");
+const inputBuscar = document.querySelector("#buscar");  
 
-// Renderiza los productos en el DOM.
-function renderizarProductos(listaProductos = productos) {
-    contenedorProductos.innerHTML = "";
+function renderizarProductos(listaProductos) {
+    let html = "";
 
     listaProductos.forEach(producto => {
-        contenedorProductos.innerHTML += `
+        html += `
             <div class="producto">
                 <h3>${producto.nombre}</h3>
                 <p>Precio: $${producto.precio.toLocaleString("es-CO")}</p>
                 <p>Categoría: ${producto.categoria}</p>
                 <p>Stock: ${producto.stock}</p>
                 <button
-        class="btn-eliminar"
-        data-id="${producto.id}"
-        type="button"
-        >
-    Eliminar
-</button>
+                    class="btn-eliminar"
+                    id="${producto.id}"
+                    type="button"
+                >
+                    Eliminar
+                </button>
             </div>
         `;
     });
+
+    contenedorProductos.innerHTML = html;
 }
 
 // Mostrar los productos al cargar la página.
-renderizarProductos();
+renderizarProductos(productos);
 
 // Escuchar el envío del formulario.
 formulario.addEventListener("submit", (event) => {
@@ -87,9 +89,24 @@ formulario.addEventListener("submit", (event) => {
 
     const nombre = inputNombre.value.trim();
     const precio = Number(inputPrecio.value);
+    const cantidad = Number(inputCantidad.value);
 
-    if (nombre === "" || !Number.isFinite(precio) || precio <= 0) {
+    if (nombre === "" || isNaN(precio) || precio <= 0) {
         mensaje.textContent = "Ingresa un nombre y un precio válido.";
+        return;
+    }
+
+    const productoExistente = productos.find(producto =>
+        producto.nombre.toLowerCase() === nombre.toLowerCase()
+    );
+
+    if (productoExistente) {
+        mensaje.textContent = "Este producto ya existe en el inventario.";
+        return;
+    }
+
+    if (isNaN(cantidad) || cantidad <= 0 || cantidad % 1 !== 0) {
+        mensaje.textContent = "Ingresa una cantidad entera mayor que cero.";
         return;
     }
 
@@ -98,12 +115,12 @@ formulario.addEventListener("submit", (event) => {
         nombre,
         precio,
         "General",
-        0
+        cantidad
     );
 
     productos.push(nuevoProducto);
 
-    renderizarProductos();
+    renderizarProductos(productos);
 
     mensaje.textContent = `Producto ${nombre} agregado correctamente.`;
 
@@ -113,21 +130,20 @@ formulario.addEventListener("submit", (event) => {
 
 contenedorProductos.addEventListener("click", (event) => {
 
-    if (event.target.classList.contains("btn-eliminar")) {
+    const id = Number(event.target.id);
 
-        const id = Number(event.target.dataset.id);
+    const productoAEliminar = productos.find(producto => producto.id === id);
 
-        const indice = productos.findIndex(producto => producto.id === id);
+    if (productoAEliminar) {
 
-        if (indice !== -1) {
-            const eliminado = productos.splice(indice, 1)[0];
+        const indice = productos.indexOf(productoAEliminar);
 
-            renderizarProductos();
+        const eliminado = productos.splice(indice, 1)[0];
 
-            mensaje.textContent = `Se eliminó ${eliminado.nombre}.`;
-        }
+        renderizarProductos(productos);
+
+        mensaje.textContent = `Se eliminó ${eliminado.nombre}.`;
     }
-
 });
 
 // Filtrar productos mientras escribimos.
@@ -140,3 +156,4 @@ inputBuscar.addEventListener("input", () => {
 
     renderizarProductos(productosFiltrados);
 });
+
