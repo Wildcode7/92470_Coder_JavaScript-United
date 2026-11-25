@@ -27,13 +27,22 @@ class Producto {
 }
 
 // Inventario inicial.
-const productos = [
+const productosIniciales = [
     new Producto(1, "Laptop", 2500000, "Computadores", 7),
     new Producto(2, "Teclado", 120000, "Perifericos", 10),
     new Producto(3, "Mouse", 65000, "Perifericos", 15),
     new Producto(4, "Monitor", 850000, "Pantallas", 5),
     new Producto(5, "Auriculares", 180000, "Audio", 8)
 ];
+
+// Recuperar productos del localStorage.
+const productosGuardados = JSON.parse(localStorage.getItem("productos")) ?? productosIniciales;
+
+// Crear nuevamente los objetos Producto.
+const productos = productosGuardados.map(({ id, nombre, precio, categoria, stock }) =>
+    new Producto(id, nombre, precio, categoria, stock)
+);
+
 
 function obtenerNuevoId() {
     let idMayor = 0;
@@ -47,6 +56,11 @@ function obtenerNuevoId() {
     return idMayor + 1;
 }
 
+// Guardar productos en localStorage.
+function guardarProductos() {
+    localStorage.setItem("productos", JSON.stringify(productos));
+}
+
 // Selección de elementos del DOM.
 const formulario = document.querySelector("#formulario-producto");
 const inputNombre = document.querySelector("#nombre");
@@ -54,30 +68,31 @@ const inputPrecio = document.querySelector("#precio");
 const inputCantidad = document.querySelector("#cantidad");
 const mensaje = document.querySelector("#mensaje");
 const contenedorProductos = document.querySelector("#contenedor-productos");
-const inputBuscar = document.querySelector("#buscar");  
+const inputBuscar = document.querySelector("#buscar");
 
 function renderizarProductos(listaProductos) {
-    let html = "";
+    const tarjetas = [];
 
     listaProductos.forEach(producto => {
-        html += `
-            <div class="producto">
-                <h3>${producto.nombre}</h3>
-                <p>Precio: $${producto.precio.toLocaleString("es-CO")}</p>
-                <p>Categoría: ${producto.categoria}</p>
-                <p>Stock: ${producto.stock}</p>
-                <button
-                    class="btn-eliminar"
-                    id="${producto.id}"
-                    type="button"
-                >
-                    Eliminar
-                </button>
-            </div>
-        `;
+        tarjetas.push(`
+                <div class="producto">
+                    <h3>${producto.nombre}</h3>
+                    <p>Precio: $${producto.precio.toLocaleString("es-CO")}</p>
+                    <p>Categoría: ${producto.categoria}</p>
+                    <p>Stock: ${producto.stock}</p>
+                    <p>Estado: ${producto.stock > 0 ? "Disponible" : "Agotado"}</p>
+                    <button
+                        class="btn-eliminar"
+                        id="${producto.id}"
+                        type="button"
+                    >
+                        Eliminar
+                    </button>
+                </div>
+            `);
     });
 
-    contenedorProductos.innerHTML = html;
+    contenedorProductos.innerHTML = tarjetas.join("");
 }
 
 // Mostrar los productos al cargar la página.
@@ -91,41 +106,38 @@ formulario.addEventListener("submit", (event) => {
     const precio = Number(inputPrecio.value);
     const cantidad = Number(inputCantidad.value);
 
-    if (nombre === "" || isNaN(precio) || precio <= 0) {
-        mensaje.textContent = "Ingresa un nombre y un precio válido.";
-        return;
-    }
-
     const productoExistente = productos.find(producto =>
         producto.nombre.toLowerCase() === nombre.toLowerCase()
     );
 
-    if (productoExistente) {
+    if (nombre === "" || isNaN(precio) || precio <= 0) {
+        mensaje.textContent = "Ingresa un nombre y un precio válido.";
+
+    } else if (productoExistente) {
         mensaje.textContent = "Este producto ya existe en el inventario.";
-        return;
-    }
 
-    if (isNaN(cantidad) || cantidad <= 0 || cantidad % 1 !== 0) {
+    } else if (isNaN(cantidad) || cantidad <= 0 || cantidad % 1 !== 0) {
         mensaje.textContent = "Ingresa una cantidad entera mayor que cero.";
-        return;
+
+    } else {
+        const nuevoProducto = new Producto(
+            obtenerNuevoId(),
+            nombre,
+            precio,
+            "General",
+            cantidad
+        );
+
+        productos.push(nuevoProducto);
+
+        guardarProductos();
+
+        renderizarProductos(productos);
+
+        mensaje.textContent = `Producto ${nombre} agregado correctamente.`;
+
+        formulario.reset();
     }
-
-    const nuevoProducto = new Producto(
-        obtenerNuevoId(),
-        nombre,
-        precio,
-        "General",
-        cantidad
-    );
-
-    productos.push(nuevoProducto);
-
-    renderizarProductos(productos);
-
-    mensaje.textContent = `Producto ${nombre} agregado correctamente.`;
-
-    formulario.reset();
-
 });
 
 contenedorProductos.addEventListener("click", (event) => {
@@ -139,6 +151,8 @@ contenedorProductos.addEventListener("click", (event) => {
         const indice = productos.indexOf(productoAEliminar);
 
         const eliminado = productos.splice(indice, 1)[0];
+
+        guardarProductos();
 
         renderizarProductos(productos);
 

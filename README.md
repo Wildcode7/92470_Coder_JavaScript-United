@@ -1,78 +1,66 @@
-# Pre-Entrega 7 - Simulador de productos
+# Pre-Entrega 8: Sincronización de estado entre DOM y Storage
 
 ## Descripción
 
-Aplicación web desarrollada con HTML, CSS y JavaScript que permite gestionar dinámicamente un inventario de productos mediante la manipulación del DOM y el uso de eventos.
+Simulador de productos desarrollado con HTML, CSS y JavaScript, cuyo objetivo es implementar la persistencia de datos mediante `localStorage` y mantener sincronizados el array de productos y la interfaz del usuario.
 
-Este proyecto corresponde a la Pre-Entrega 7 del curso de JavaScript de Coderhouse, Comisión 92470.
-
-## Objetivo
-
-Migrar el simulador de productos desarrollado en entregas anteriores a una interfaz gráfica interactiva, utilizando JavaScript para manipular elementos del DOM y responder a las acciones del usuario sin necesidad de recargar la página.
+La aplicación permite agregar, eliminar y buscar productos, conservando los cambios realizados incluso después de actualizar la página.
 
 ## Funcionalidades
 
-- **Visualizar productos:** muestra dinámicamente los productos del inventario mediante tarjetas.
-- **Agregar productos:** permite ingresar el nombre, el precio y la cantidad inicial mediante un formulario.
-- **Buscar productos:** filtra los productos mientras el usuario escribe, permitiendo búsquedas parciales.
-- **Eliminar productos:** permite eliminar individualmente los productos del inventario.
-- **Validar datos:** verifica que el nombre no esté vacío, que el precio sea válido y que la cantidad sea un número entero mayor que cero.
-- **Evitar productos duplicados:** comprueba si el nombre del producto ya existe en el inventario antes de agregarlo.
-- **Mensajes de confirmación:** muestra información visual sobre las acciones realizadas y los errores de validación.
+- Agregar productos al inventario.
+- Validar los datos ingresados.
+- Evitar productos duplicados.
+- Eliminar productos.
+- Buscar productos por nombre.
+- Mostrar información y disponibilidad de cada producto.
+- Guardar y recuperar el inventario utilizando `localStorage`.
+- Mantener los cambios al recargar la página.
+
+## Conceptos aplicados
+
+- Manipulación del DOM.
+- Eventos de JavaScript.
+- Clases y objetos.
+- Arrays y sus métodos.
+- `localStorage`.
+- `JSON.parse()` y `JSON.stringify()`.
+- Operador nullish coalescing (`??`).
+- Operador ternario.
+- Destructuring.
+- Persistencia y sincronización de datos.
 
 ## Tecnologías utilizadas
 
-- HTML5: estructura de la aplicación.
-- CSS3: estilos, diseño visual y adaptación a diferentes tamaños de pantalla.
-- JavaScript: lógica de programación, manipulación del DOM y gestión de eventos.
+- HTML5
+- CSS3
+- JavaScript
 
 ## Estructura del proyecto
 
 ```text
-92470_Coder_JavaScript-United/
-│
+Proyecto/
 ├── index.html
-│
 ├── css/
 │   └── style.css
-│
-└── js/
-    └── main.js
+├── js/
+│   └── main.js
+└── README.md
 ```
 
-## Conceptos de JavaScript aplicados
+## Ejecución
 
-- Clases y objetos.
-- Arrays y manipulación de colecciones.
-- Funciones.
-- Ciclos `for...of`.
-- `querySelector()`.
-- `addEventListener()`.
-- Eventos `submit`, `click` e `input`.
-- `preventDefault()`.
-- `innerHTML` y template literals.
-- `forEach()`, `filter()` y `find()`.
-- `indexOf()`.
-- `push()` y `splice()`.
-- `Number()` e `isNaN()`.
-- `trim()`, `toLowerCase()` e `includes()`.
-- Manipulación de propiedades del DOM.
-
-## Cómo ejecutar el proyecto
-
-1. Clonar o descargar este repositorio.
+1. Clonar o descargar el repositorio.
 2. Abrir la carpeta del proyecto en Visual Studio Code.
-3. Abrir el archivo `index.html` en un navegador web.
-4. Utilizar el formulario para agregar productos indicando nombre, precio y cantidad.
-5. Utilizar el buscador para filtrar el inventario.
-6. Utilizar el botón Eliminar para quitar productos.
+3. Abrir `index.html` en un navegador.
+4. Utilizar el formulario para agregar productos y las opciones disponibles para buscar o eliminar elementos.
+
+Los cambios del inventario se almacenan en el navegador mediante `localStorage`.
 
 ## Autor
 
-**Milton Developer**
+Proyecto realizado como parte del curso de JavaScript de Coderhouse.
 
-Proyecto académico desarrollado como parte del curso de JavaScript de Coderhouse.
+**Comisión:** 92470
 
----
-
-*Pre-Entrega 7 - Interfaz dinámica con DOM y eventos.*
+**Entrega:** Pre-Entrega 8 - Sincronización de estado entre DOM y Storage
