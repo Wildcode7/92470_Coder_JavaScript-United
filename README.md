@@ -4,13 +4,15 @@
 
 Simulador de productos desarrollado con HTML, CSS y JavaScript, cuyo objetivo es implementar la persistencia de datos mediante `localStorage` y mantener sincronizados el array de productos y la interfaz del usuario.
 
-La aplicación permite agregar, eliminar y buscar productos, conservando los cambios realizados incluso después de actualizar la página.
+La aplicación permite agregar, editar, eliminar y buscar productos, conservando los cambios realizados incluso después de actualizar la página.
 
 ## Funcionalidades
 
 - Agregar productos al inventario.
 - Validar los datos ingresados.
 - Evitar productos duplicados.
+- Editar productos existentes (nombre, precio y stock).
+- Cancelar una edición en curso.
 - Eliminar productos.
 - Buscar productos por nombre.
 - Mostrar información y disponibilidad de cada producto.
@@ -29,6 +31,7 @@ La aplicación permite agregar, eliminar y buscar productos, conservando los cam
 - Operador ternario.
 - Destructuring.
 - Persistencia y sincronización de datos.
+- Delegación de eventos.
 
 ## Tecnologías utilizadas
 
@@ -53,9 +56,16 @@ Proyecto/
 1. Clonar o descargar el repositorio.
 2. Abrir la carpeta del proyecto en Visual Studio Code.
 3. Abrir `index.html` en un navegador.
-4. Utilizar el formulario para agregar productos y las opciones disponibles para buscar o eliminar elementos.
+4. Utilizar el formulario para agregar o editar productos y las opciones disponibles para buscar o eliminar elementos.
 
 Los cambios del inventario se almacenan en el navegador mediante `localStorage`.
+
+## Prueba de persistencia
+
+1. Agregar un producto o editar uno existente.
+2. Verificar que los cambios se reflejen en el inventario.
+3. Recargar la página con F5.
+4. Comprobar que los datos modificados se mantienen.
 
 ## Autor
 

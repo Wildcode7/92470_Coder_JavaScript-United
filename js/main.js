@@ -1,4 +1,4 @@
-// Clase que representa un producto del inventario.
+// Clase que representa un producto del inventario. 
 class Producto {
     constructor(id, nombre, precio, categoria, stock) {
         this.id = id;
@@ -8,22 +8,6 @@ class Producto {
         this.stock = stock;
     }
 
-    vender(cantidad) {
-        if (cantidad <= 0) {
-            return false;
-        }
-
-        if (cantidad % 1 !== 0) {
-            return false;
-        }
-
-        if (cantidad > this.stock) {
-            return false;
-        }
-
-        this.stock -= cantidad;
-        return true;
-    }
 }
 
 // Inventario inicial.
@@ -69,6 +53,8 @@ const inputCantidad = document.querySelector("#cantidad");
 const mensaje = document.querySelector("#mensaje");
 const contenedorProductos = document.querySelector("#contenedor-productos");
 const inputBuscar = document.querySelector("#buscar");
+const botonCancelar = document.querySelector("#cancelar-edicion");
+let idProductoEnEdicion = null;
 
 function renderizarProductos(listaProductos) {
     const tarjetas = [];
@@ -82,10 +68,18 @@ function renderizarProductos(listaProductos) {
                     <p>Stock: ${producto.stock}</p>
                     <p>Estado: ${producto.stock > 0 ? "Disponible" : "Agotado"}</p>
                     <button
+                        class="btn-editar"
+                        data-id="${producto.id}"
+                        type="button"
+                        >
+                        Editar
+                    </button>
+
+                    <button
                         class="btn-eliminar"
                         id="${producto.id}"
                         type="button"
-                    >
+                        >
                         Eliminar
                     </button>
                 </div>
@@ -107,7 +101,8 @@ formulario.addEventListener("submit", (event) => {
     const cantidad = Number(inputCantidad.value);
 
     const productoExistente = productos.find(producto =>
-        producto.nombre.toLowerCase() === nombre.toLowerCase()
+        producto.nombre.toLowerCase() === nombre.toLowerCase() &&
+        producto.id !== idProductoEnEdicion
     );
 
     if (nombre === "" || isNaN(precio) || precio <= 0) {
@@ -120,43 +115,111 @@ formulario.addEventListener("submit", (event) => {
         mensaje.textContent = "Ingresa una cantidad entera mayor que cero.";
 
     } else {
-        const nuevoProducto = new Producto(
-            obtenerNuevoId(),
-            nombre,
-            precio,
-            "General",
-            cantidad
-        );
 
-        productos.push(nuevoProducto);
+        if (idProductoEnEdicion !== null) {
+
+            const productoAEditar = productos.find(producto =>
+                producto.id === idProductoEnEdicion
+            );
+
+            productoAEditar.nombre = nombre;
+            productoAEditar.precio = precio;
+            productoAEditar.stock = cantidad;
+
+            mensaje.textContent = `Producto ${nombre} actualizado correctamente.`;
+
+            idProductoEnEdicion = null;
+
+            botonCancelar.hidden = true;
+
+            formulario.querySelector('button[type="submit"]').textContent = "Agregar producto";
+
+        } else {
+
+            const nuevoProducto = new Producto(
+                obtenerNuevoId(),
+                nombre,
+                precio,
+                "General",
+                cantidad
+            );
+
+            productos.push(nuevoProducto);
+
+            mensaje.textContent = `Producto ${nombre} agregado correctamente.`;
+        }
 
         guardarProductos();
 
         renderizarProductos(productos);
-
-        mensaje.textContent = `Producto ${nombre} agregado correctamente.`;
 
         formulario.reset();
     }
 });
 
+botonCancelar.addEventListener("click", () => {
+
+    formulario.reset();
+
+    idProductoEnEdicion = null;
+
+    formulario.querySelector('button[type="submit"]').textContent = "Agregar producto";
+
+    botonCancelar.hidden = true;
+
+    mensaje.textContent = "Edición cancelada.";
+});
+
 contenedorProductos.addEventListener("click", (event) => {
 
-    const id = Number(event.target.id);
+    if (event.target.classList.contains("btn-editar")) {
 
-    const productoAEliminar = productos.find(producto => producto.id === id);
+        const id = Number(event.target.dataset.id);
 
-    if (productoAEliminar) {
+        const productoAEditar = productos.find(producto =>
+            producto.id === id
+        );
 
-        const indice = productos.indexOf(productoAEliminar);
+        if (productoAEditar) {
+            inputNombre.value = productoAEditar.nombre;
+            inputPrecio.value = productoAEditar.precio;
+            inputCantidad.value = productoAEditar.stock;
 
-        const eliminado = productos.splice(indice, 1)[0];
+            idProductoEnEdicion = id;
+            botonCancelar.hidden = false;
 
-        guardarProductos();
+            mensaje.textContent = `Editando ${productoAEditar.nombre}.`;
 
-        renderizarProductos(productos);
+            formulario.querySelector('button[type="submit"]').textContent = "Guardar cambios";
+        }
 
-        mensaje.textContent = `Se eliminó ${eliminado.nombre}.`;
+    } else if (event.target.classList.contains("btn-eliminar")) {
+
+        const id = Number(event.target.id);
+
+        const productoAEliminar = productos.find(producto =>
+            producto.id === id
+        );
+
+        if (productoAEliminar) {
+
+            const indice = productos.indexOf(productoAEliminar);
+
+            const eliminado = productos.splice(indice, 1)[0];
+
+            if (idProductoEnEdicion === id) {
+                formulario.reset();
+                idProductoEnEdicion = null;
+                formulario.querySelector('button[type="submit"]').textContent = "Agregar producto";
+                botonCancelar.hidden = true;
+            }
+
+            guardarProductos();
+
+            renderizarProductos(productos);
+
+            mensaje.textContent = `Se eliminó ${eliminado.nombre}.`;
+        }
     }
 });
 
