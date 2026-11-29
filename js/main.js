@@ -1,4 +1,4 @@
-// Clase que representa un producto del inventario. 
+// Clase que representa un producto del inventario.
 class Producto {
     constructor(id, nombre, precio, categoria, stock) {
         this.id = id;
@@ -7,7 +7,6 @@ class Producto {
         this.categoria = categoria;
         this.stock = stock;
     }
-
 }
 
 // Inventario inicial.
@@ -51,10 +50,30 @@ const inputNombre = document.querySelector("#nombre");
 const inputPrecio = document.querySelector("#precio");
 const inputCantidad = document.querySelector("#cantidad");
 const mensaje = document.querySelector("#mensaje");
+const mensajeRecordatorio = document.querySelector("#mensaje-recordatorio");
 const contenedorProductos = document.querySelector("#contenedor-productos");
 const inputBuscar = document.querySelector("#buscar");
 const botonCancelar = document.querySelector("#cancelar-edicion");
 let idProductoEnEdicion = null;
+
+
+// Simular la carga asincrónica de los productos.
+function obtenerProductos() {
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+
+            if (Array.isArray(productos)) {
+                resolve(productos);
+            } else {
+                reject(new Error("No se pudieron cargar los productos."));
+            }
+
+        }, 2000);
+
+    });
+}
+
 
 function renderizarProductos(listaProductos) {
     const tarjetas = [];
@@ -89,8 +108,41 @@ function renderizarProductos(listaProductos) {
     contenedorProductos.innerHTML = tarjetas.join("");
 }
 
-// Mostrar los productos al cargar la página.
-renderizarProductos(productos);
+
+// Iniciar la carga asincrónica del inventario.
+async function iniciarInventario() {
+
+    mensaje.textContent = "Cargando productos...";
+
+    contenedorProductos.setAttribute("aria-busy", "true");
+
+    try {
+
+        const listaProductos = await obtenerProductos();
+
+        renderizarProductos(listaProductos);
+
+        mensaje.textContent = `${listaProductos.length} productos cargados correctamente.`;
+
+    } catch (error) {
+
+        mensaje.textContent = "No se pudieron cargar los productos. Intenta nuevamente.";
+
+    } finally {
+
+        contenedorProductos.removeAttribute("aria-busy");
+
+    }
+}
+
+/*// Mostrar los productos al cargar la página.
+renderizarProductos(productos);*/
+// Iniciar la carga de productos al ingresar al simulador.
+iniciarInventario();
+
+setTimeout(() => {
+    mensajeRecordatorio.textContent = "Recuerda verificar periódicamente las cantidades disponibles de tu inventario.";
+}, 4000);
 
 // Escuchar el envío del formulario.
 formulario.addEventListener("submit", (event) => {

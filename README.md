@@ -1,10 +1,10 @@
-# Pre-Entrega 8: Sincronización de estado entre DOM y Storage
+# Pre-Entrega 9: Asincronismo y Promesas
 
 ## Descripción
 
-Simulador de productos desarrollado con HTML, CSS y JavaScript, cuyo objetivo es implementar la persistencia de datos mediante `localStorage` y mantener sincronizados el array de productos y la interfaz del usuario.
+Simulador de productos desarrollado con HTML, CSS y JavaScript. Integra la manipulación dinámica del DOM, la persistencia de datos mediante `localStorage` y el manejo de operaciones asincrónicas utilizando Promesas y `async/await`.
 
-La aplicación permite agregar, editar, eliminar y buscar productos, conservando los cambios realizados incluso después de actualizar la página.
+La aplicación permite agregar, editar, eliminar y buscar productos, conservando los cambios realizados incluso después de actualizar la página. También simula la carga asincrónica del inventario y contempla el manejo de errores.
 
 ## Funcionalidades
 
@@ -18,6 +18,11 @@ La aplicación permite agregar, editar, eliminar y buscar productos, conservando
 - Mostrar información y disponibilidad de cada producto.
 - Guardar y recuperar el inventario utilizando `localStorage`.
 - Mantener los cambios al recargar la página.
+- Mostrar un recordatorio mediante `setTimeout()`.
+- Simular la carga asincrónica de productos mediante Promesas.
+- Gestionar resultados exitosos y errores con `resolve()` y `reject()`.
+- Utilizar `async/await` para esperar la resolución de las Promesas.
+- Implementar `try/catch/finally` para el manejo de errores y la finalización del proceso de carga.
 
 ## Conceptos aplicados
 
@@ -32,6 +37,12 @@ La aplicación permite agregar, editar, eliminar y buscar productos, conservando
 - Destructuring.
 - Persistencia y sincronización de datos.
 - Delegación de eventos.
+- Asincronismo en JavaScript.
+- `setTimeout()`.
+- Promesas (`Promise`).
+- `resolve()` y `reject()`.
+- `async/await`.
+- Manejo de errores con `try/catch/finally`.
 
 ## Tecnologías utilizadas
 
@@ -67,10 +78,18 @@ Los cambios del inventario se almacenan en el navegador mediante `localStorage`.
 3. Recargar la página con F5.
 4. Comprobar que los datos modificados se mantienen.
 
+## Prueba de asincronismo y manejo de errores
+
+1. Ingresar al simulador y comprobar que aparece el mensaje de carga de productos.
+2. Esperar la finalización de la carga asincrónica.
+3. Comprobar que aparece el recordatorio después de unos segundos.
+4. Verificar el funcionamiento del inventario.
+5. Comprobar el manejo de errores mediante el rechazo controlado de una Promesa.
+
 ## Autor
 
 Proyecto realizado como parte del curso de JavaScript de Coderhouse.
 
 **Comisión:** 92470
 
-**Entrega:** Pre-Entrega 8 - Sincronización de estado entre DOM y Storage
+**Entrega:** Pre-Entrega 9 - Asincronismo y Promesas

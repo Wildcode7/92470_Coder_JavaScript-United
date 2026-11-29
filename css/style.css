@@ -182,5 +182,13 @@ button:active {
     #formulario-producto button {
         width: 100%;
     }
-    
+
+}
+
+#mensaje-recordatorio {
+    margin-top: 10px;
+    color: #ff9800;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
 }
