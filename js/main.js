@@ -9,20 +9,11 @@ class Producto {
     }
 }
 
-// Inventario inicial.
-const productosIniciales = [
-    new Producto(1, "Laptop", 2500000, "Computadores", 7),
-    new Producto(2, "Teclado", 120000, "Perifericos", 10),
-    new Producto(3, "Mouse", 65000, "Perifericos", 15),
-    new Producto(4, "Monitor", 850000, "Pantallas", 5),
-    new Producto(5, "Auriculares", 180000, "Audio", 8)
-];
-
 // Recuperar productos del localStorage.
-const productosGuardados = JSON.parse(localStorage.getItem("productos")) ?? productosIniciales;
+const productosGuardados = JSON.parse(localStorage.getItem("productos"));
 
 // Crear nuevamente los objetos Producto.
-const productos = productosGuardados.map(({ id, nombre, precio, categoria, stock }) =>
+const productos = (productosGuardados ?? []).map(({ id, nombre, precio, categoria, stock }) =>
     new Producto(id, nombre, precio, categoria, stock)
 );
 
@@ -56,22 +47,17 @@ const inputBuscar = document.querySelector("#buscar");
 const botonCancelar = document.querySelector("#cancelar-edicion");
 let idProductoEnEdicion = null;
 
+async function obtenerProductos() {
 
-// Simular la carga asincrónica de los productos.
-function obtenerProductos() {
-    return new Promise((resolve, reject) => {
+    const respuesta = await fetch("./data.json");
 
-        setTimeout(() => {
+    if (!respuesta.ok) {
+        throw new Error("No se pudieron cargar los productos.");
+    }
 
-            if (Array.isArray(productos)) {
-                resolve(productos);
-            } else {
-                reject(new Error("No se pudieron cargar los productos."));
-            }
+    const datos = await respuesta.json();
 
-        }, 2000);
-
-    });
+    return datos;
 }
 
 
@@ -108,35 +94,52 @@ function renderizarProductos(listaProductos) {
     contenedorProductos.innerHTML = tarjetas.join("");
 }
 
-
-// Iniciar la carga asincrónica del inventario.
 async function iniciarInventario() {
-
     mensaje.textContent = "Cargando productos...";
-
     contenedorProductos.setAttribute("aria-busy", "true");
 
     try {
+        if (productosGuardados === null) {
+            const listaProductos = await obtenerProductos();
 
-        const listaProductos = await obtenerProductos();
+            productos.push(...listaProductos.map(({ id, nombre, precio, categoria, stock }) =>
+                new Producto(id, nombre, precio, categoria, stock)
+            ));
+        }
 
-        renderizarProductos(listaProductos);
+        renderizarProductos(productos);
 
-        mensaje.textContent = `${listaProductos.length} productos cargados correctamente.`;
+        mensaje.textContent = `${productos.length} productos cargados correctamente.`;
+
+        Toastify({
+            text: "Productos cargados con éxito.",
+            duration: 3000,
+            gravity: "top",
+            position: "right",
+            style: {
+                background: "#1565c0"
+            }
+        }).showToast();
 
     } catch (error) {
-
         mensaje.textContent = "No se pudieron cargar los productos. Intenta nuevamente.";
 
+        Toastify({
+            text: "Error al cargar los productos.",
+            duration: 4000,
+            gravity: "top",
+            position: "right",
+            style: {
+                background: "#d32f2f"
+            }
+        }).showToast();
+
     } finally {
-
+        mensaje.textContent = "";
         contenedorProductos.removeAttribute("aria-busy");
-
     }
 }
 
-/*// Mostrar los productos al cargar la página.
-renderizarProductos(productos);*/
 // Iniciar la carga de productos al ingresar al simulador.
 iniciarInventario();
 
@@ -285,4 +288,3 @@ inputBuscar.addEventListener("input", () => {
 
     renderizarProductos(productosFiltrados);
 });
-

@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "nombre": "Laptop",
+        "precio": 2500000,
+        "categoria": "Computadores",
+        "stock": 7
+    },
+    {
+        "id": 2,
+        "nombre": "Teclado",
+        "precio": 120000,
+        "categoria": "Perifericos",
+        "stock": 10
+    },
+    {
+        "id": 3,
+        "nombre": "Mouse",
+        "precio": 65000,
+        "categoria": "Perifericos",
+        "stock": 15
+    },
+    {
+        "id": 4,
+        "nombre": "Monitor",
+        "precio": 850000,
+        "categoria": "Pantallas",
+        "stock": 5
+    },
+    {
+        "id": 5,
+        "nombre": "Auriculares",
+        "precio": 180000,
+        "categoria": "Audio",
+        "stock": 8
+    }
+]
