@@ -49,7 +49,7 @@ let idProductoEnEdicion = null;
 
 async function obtenerProductos() {
 
-    const respuesta = await fetch("./data.json");
+    const respuesta = await fetch("./data/data.json");
 
     if (!respuesta.ok) {
         throw new Error("No se pudieron cargar los productos.");
@@ -74,7 +74,7 @@ function renderizarProductos(listaProductos) {
                     <p>Estado: ${producto.stock > 0 ? "Disponible" : "Agotado"}</p>
                     <button
                         class="btn-editar"
-                        data-id="${producto.id}"
+                        value="${producto.id}"
                         type="button"
                         >
                         Editar
@@ -229,7 +229,7 @@ contenedorProductos.addEventListener("click", (event) => {
 
     if (event.target.classList.contains("btn-editar")) {
 
-        const id = Number(event.target.dataset.id);
+       const id = Number(event.target.value);
 
         const productoAEditar = productos.find(producto =>
             producto.id === id
@@ -288,3 +288,4 @@ inputBuscar.addEventListener("input", () => {
 
     renderizarProductos(productosFiltrados);
 });
+    

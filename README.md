@@ -61,7 +61,8 @@ La aplicación permite agregar, editar, eliminar y buscar productos, conservando
 ```text
 Proyecto/
 ├── index.html
-├── data.json
+├── data/
+│   └── data.json
 ├── css/
 │   └── style.css
 ├── js/
@@ -89,9 +90,9 @@ Los cambios del inventario se almacenan en el navegador mediante `localStorage`.
 ## Prueba de carga asincrónica y manejo de errores
 
 1. Ingresar al simulador y comprobar que aparece el mensaje de carga de productos.
-2. Verificar que los productos se cargan desde `data.json` cuando no existe un inventario guardado en `localStorage`.
+2. Verificar que los productos se cargan desde `data/data.json` cuando no existe un inventario guardado en `localStorage`.
 3. Comprobar que aparece la notificación de carga exitosa.
-4. Verificar el manejo de errores renombrando temporalmente `data.json` cuando no existen productos guardados en `localStorage`.
+4. Verificar el manejo de errores renombrando temporalmente `data.json` dentro de la carpeta `data` cuando no existen productos guardados en `localStorage`.
 5. Comprobar que se muestra la notificación de error.
 6. Restaurar el nombre original del archivo `data.json`.
 
