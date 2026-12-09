@@ -12,11 +12,7 @@ class Producto {
 // Recuperar productos del localStorage.
 const productosGuardados = JSON.parse(localStorage.getItem("productos"));
 
-// Crear nuevamente los objetos Producto.
-const productos = (productosGuardados ?? []).map(({ id, nombre, precio, categoria, stock }) =>
-    new Producto(id, nombre, precio, categoria, stock)
-);
-
+const productos = productosGuardados ?? [];
 
 function obtenerNuevoId() {
     let idMayor = 0;
@@ -135,7 +131,6 @@ async function iniciarInventario() {
         }).showToast();
 
     } finally {
-        mensaje.textContent = "";
         contenedorProductos.removeAttribute("aria-busy");
     }
 }
@@ -229,7 +224,7 @@ contenedorProductos.addEventListener("click", (event) => {
 
     if (event.target.classList.contains("btn-editar")) {
 
-       const id = Number(event.target.value);
+        const id = Number(event.target.value);
 
         const productoAEditar = productos.find(producto =>
             producto.id === id
@@ -288,4 +283,3 @@ inputBuscar.addEventListener("input", () => {
 
     renderizarProductos(productosFiltrados);
 });
-    
