@@ -1,51 +1,73 @@
-# Pre-Entrega 10: APIs, Peticiones y Librerías
+# Proyecto Final: Simulador de productos y carrito de compras
 
 ## Descripción
 
-Simulador de productos desarrollado con HTML, CSS y JavaScript. Integra la manipulación dinámica del DOM, la persistencia de datos mediante `localStorage` y la carga asincrónica de información utilizando `fetch()` y `async/await`.
+Aplicación web desarrollada con HTML, CSS y JavaScript que simula la gestión de un inventario de productos y un proceso de compra.
 
-La aplicación permite agregar, editar, eliminar y buscar productos, conservando los cambios realizados incluso después de actualizar la página. Los productos iniciales se obtienen desde un archivo JSON local y se utiliza la librería Toastify para mostrar notificaciones de éxito y error.
+El proyecto permite administrar productos, consultar su disponibilidad, agregarlos a un carrito de compras, modificar cantidades, calcular totales y confirmar ventas.
+
+Los productos iniciales se obtienen desde un archivo JSON local mediante `fetch()`. La información del inventario, el carrito y el historial de ventas se conserva utilizando `localStorage`.
+
+La interfaz utiliza Toastify para mostrar notificaciones de éxito y error.
 
 ## Funcionalidades
 
-- Agregar productos al inventario.
+### Inventario de productos
+- Cargar productos desde un archivo JSON.
+- Mostrar productos con sus imágenes, precios, categorías y existencias.
+- Agregar nuevos productos.
 - Validar los datos ingresados.
 - Evitar productos duplicados.
-- Editar productos existentes (nombre, precio y stock).
-- Cancelar una edición en curso.
+- Editar productos existentes.
+- Cancelar una edición.
 - Eliminar productos.
 - Buscar productos por nombre.
-- Mostrar información y disponibilidad de cada producto.
-- Guardar y recuperar el inventario utilizando `localStorage`.
-- Mantener los cambios al recargar la página.
+- Mostrar la disponibilidad de cada producto.
+- Guardar y recuperar el inventario mediante `localStorage`.
+
+### Carrito de compras
+- Agregar productos al carrito.
+- Evitar superar las existencias disponibles.
+- Aumentar y disminuir las cantidades.
+- Calcular el subtotal de cada producto.
+- Calcular el total de la compra.
+- Eliminar productos del carrito.
+- Vaciar el carrito.
+- Conservar el carrito después de actualizar la página.
+- Confirmar una compra y actualizar las existencias del inventario.
+
+### Historial de ventas
+- Registrar las compras confirmadas.
+- Mostrar los productos vendidos y sus cantidades.
+- Mostrar los totales de las ventas.
+- Conservar el historial mediante `localStorage`.
+
+### Otras funcionalidades
+- Mostrar notificaciones mediante Toastify.
+- Informar sobre el proceso de carga de productos.
+- Gestionar errores durante las peticiones asincrónicas.
 - Mostrar un recordatorio mediante `setTimeout()`.
-- Obtener los productos desde un archivo JSON utilizando `fetch()`.
-- Cargar los productos automáticamente al ingresar al simulador.
-- Gestionar la carga asincrónica mediante `async/await`.
-- Implementar `try/catch/finally` para el manejo de errores y la finalización del proceso de carga.
-- Mostrar notificaciones mediante la librería Toastify.
 
 ## Conceptos aplicados
 
-- Manipulación del DOM.
-- Eventos de JavaScript.
+- HTML5 y etiquetas semánticas.
+- CSS3 y diseño responsive.
+- Manipulación dinámica del DOM.
+- Eventos y delegación de eventos.
 - Clases y objetos.
-- Arrays y sus métodos.
+- Arrays y métodos de orden superior.
+- `forEach()`, `map()`, `filter()`, `find()`, `findIndex()` y `reduce()`.
 - `localStorage`.
 - `JSON.parse()` y `JSON.stringify()`.
-- Operador nullish coalescing (`??`).
 - Operador ternario.
+- Operadores lógicos.
 - Destructuring.
-- Persistencia de datos.
-- Delegación de eventos.
-- Asincronismo en JavaScript.
-- `setTimeout()`.
+- Operador nullish coalescing (`??`).
+- Funciones asincrónicas.
 - Promesas.
 - `fetch()`.
-- Respuestas HTTP y propiedad `response.ok`.
-- Conversión de respuestas mediante `response.json()`.
 - `async/await`.
-- Manejo de errores con `try/catch/finally`.
+- Manejo de errores mediante `try/catch/finally`.
 - Librerías externas mediante CDN.
 - Notificaciones con Toastify.
 
@@ -61,14 +83,21 @@ La aplicación permite agregar, editar, eliminar y buscar productos, conservando
 ```text
 Proyecto/
 ├── index.html
-├── data/
-│   └── data.json
+├── README.md
+├── assets/
+│   └── img/
+│       ├── Monitor.jpeg
+│       ├── Mouse.jpeg
+│       ├── Portátil.jpeg
+│       └── Teclado.jpeg
 ├── css/
 │   └── style.css
-├── js/
-│   ├── main.js
-│   └── mainW.js (copia local de respaldo, no incluida en Git)
-└── README.md
+├── data/
+│   └── data.json
+└── js/
+    ├── productos.js
+    ├── carrito.js
+    └── main.js
 ```
 
 ## Ejecución
@@ -76,25 +105,19 @@ Proyecto/
 1. Clonar o descargar el repositorio.
 2. Abrir la carpeta del proyecto en Visual Studio Code.
 3. Ejecutar `index.html` mediante un servidor local, por ejemplo, Live Server.
-4. Utilizar el formulario para agregar o editar productos y las opciones disponibles para buscar o eliminar elementos.
+4. Utilizar las opciones de inventario, carrito de compras e historial de ventas.
 
-Los cambios del inventario se almacenan en el navegador mediante `localStorage`.
+Se recomienda utilizar un servidor local para permitir la carga correcta del archivo JSON mediante `fetch()`.
 
-## Prueba de persistencia
+## Persistencia de datos
 
-1. Agregar un producto o editar uno existente.
-2. Verificar que los cambios se reflejen en el inventario.
-3. Recargar la página con F5.
-4. Comprobar que los datos modificados se mantienen.
+La aplicación utiliza `localStorage` para conservar:
 
-## Prueba de carga asincrónica y manejo de errores
+- Los productos del inventario.
+- Los productos y cantidades del carrito.
+- El historial de ventas.
 
-1. Ingresar al simulador y comprobar que aparece el mensaje de carga de productos.
-2. Verificar que los productos se cargan desde `data/data.json` cuando no existe un inventario guardado en `localStorage`.
-3. Comprobar que aparece la notificación de carga exitosa.
-4. Verificar el manejo de errores renombrando temporalmente `data.json` dentro de la carpeta `data` cuando no existen productos guardados en `localStorage`.
-5. Comprobar que se muestra la notificación de error.
-6. Restaurar el nombre original del archivo `data.json`.
+Los datos permanecen almacenados en el navegador después de actualizar la página.
 
 ## Autor
 
@@ -102,4 +125,5 @@ Proyecto realizado como parte del curso de JavaScript de Coderhouse.
 
 **Comisión:** 92470
 
-**Entrega:** Pre-Entrega 10 - APIs, Peticiones y Librerías
+**Entrega:** Proyecto Final de JavaScript
+
