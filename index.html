@@ -1,45 +1,81 @@
-<!DOCTYPE html>
-<html lang="es">
+    <!DOCTYPE html>
+    <html lang="es">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pre-Entrega 10 - Simulador de productos</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Proyecto - Simulador de productos</title>
 
-    <!-- Estilos de Toastify -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+        <!-- Estilos de Toastify -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
-    <!-- Librería Toastify -->
-    <script src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+        <!-- Librería Toastify -->
+        <script src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
 
-    <script src="js/main.js" defer></script>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+        <script src="js/productos.js" defer></script>
+        <script src="js/carrito.js" defer></script>
+        <script src="js/main.js" defer></script>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
 
-<body>
+    <body>
 
-    <h1>Simulador de productos</h1>
+        <header>
+            <h1>Simulador de productos</h1>
+        </header>
 
-    <form id="formulario-producto">
+        <main>
+        <section id="seccion-inventario">
+            <h2>Inventario de productos</h2>
+            <form id="formulario-producto">
 
-        <input type="text" id="nombre" placeholder="Nombre del producto" required>
+                <label for="nombre">Nombre del producto</label>
+                <input type="text" id="nombre" placeholder="Nombre del producto" required>
 
-        <input type="number" id="precio" placeholder="Precio" required>
+                <label for="precio">Precio</label>
+                <input type="number" id="precio" placeholder="Precio" required>
 
-        <input type="number" id="cantidad" placeholder="Cantidad disponible" min="1" required>
+                <label for="cantidad">Cantidad disponible</label>
+                <input type="number" id="cantidad" placeholder="Cantidad disponible" min="1" required>
 
-        <button type="submit">Agregar producto</button>
-        <button type="button" id="cancelar-edicion" hidden>Cancelar edición</button>
+                <button type="submit">Agregar producto</button>
+                <button type="button" id="cancelar-edicion" hidden>Cancelar edición</button>
 
-    </form>
+            </form>
 
-    <div id="mensaje"></div>
-    <div id="mensaje-recordatorio"></div>
+            <div id="mensaje"></div>
+            <div id="mensaje-recordatorio"></div>
 
-    <input type="text" id="buscar" placeholder="Buscar producto...">
+            <input type="text" id="buscar" placeholder="Buscar producto...">
 
-    <div id="contenedor-productos"></div>
+            <div id="contenedor-productos"></div>
 
-</body>
+        </section>
 
-</html>
+        <section id="seccion-carrito">
+            <h2>Carrito de compras</h2>
+
+            <div id="contenedor-carrito"></div>
+
+            <p id="total-carrito">Total: $0</p>
+
+            <button id="btn-vaciar-carrito" type="button">
+                Vaciar carrito
+            </button>
+
+            <button id="btn-confirmar-compra" type="button">
+                Confirmar compra
+            </button>
+        </section>
+
+        <section id="seccion-historial">
+
+            <h2>Historial de ventas</h2>
+
+            <div id="contenedor-ventas"></div>
+
+        </section>
+    </main>
+    </body>
+
+    </html>

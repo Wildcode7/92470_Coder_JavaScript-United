@@ -4,28 +4,32 @@
         "nombre": "Laptop",
         "precio": 2500000,
         "categoria": "Computadores",
-        "stock": 7
+        "stock": 7,
+        "imagen": "assets/img/Portátil.jpeg"
     },
     {
         "id": 2,
         "nombre": "Teclado",
         "precio": 120000,
         "categoria": "Perifericos",
-        "stock": 10
+        "stock": 10,
+        "imagen": "assets/img/Teclado.jpeg"
     },
     {
         "id": 3,
         "nombre": "Mouse",
         "precio": 65000,
         "categoria": "Perifericos",
-        "stock": 15
+        "stock": 15,
+        "imagen": "assets/img/Mouse.jpeg"
     },
     {
         "id": 4,
         "nombre": "Monitor",
         "precio": 850000,
         "categoria": "Pantallas",
-        "stock": 5
+        "stock": 5,
+        "imagen": "assets/img/Monitor.jpeg"
     },
     {
         "id": 5,
